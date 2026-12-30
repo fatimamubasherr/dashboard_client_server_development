@@ -1,0 +1,37 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>One Week Apart · Fatima Mubasher</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1180px;background:#f8f6e9;color:#123d37;font:16px/1.55 system-ui}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{padding:22px 0;border-bottom:1px solid #b1c2ac}small,nav,footer{font: bold 12px monospace;letter-spacing:1px}a,em{color:#ae3f24}header,section{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:42px 0;align-items:center}h1,h2{font:normal clamp(52px,7vw,98px)/.96 Georgia;letter-spacing:-.055em;margin:20px 0}h2{font-size:42px}article{background:#113d38;color:#f8f6e9;padding:clamp(19px,3vw,40px);border-radius:24px}output{font:39px Georgia;color:#e1f790}select,button{max-width:100%;font:inherit;padding:9px 12px;background:#fffdf0;border:1px solid #97ab93;border-radius:12px;color:#113d38;cursor:pointer}button{font-size:14px}button[aria-pressed=true],button:hover{background:#e1f790;color:#123d37}label{display:block;font-size:14px;margin:16px 0 6px}select,input{width:100%}input{accent-color:#e1f790}#checks div{padding:13px 0;border-bottom:1px solid #53746c}#checks span{display:block;font-size:14px;color:#dfebdf}#checks b{color:#e1f790}#checks .miss{color:#ffb798}section{align-items:start;border-top:1px solid #97ab93}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e5ebd8;padding:18px;border-radius:16px;min-width:0}footer{border-top:1px solid #97ab93}svg{width:100%;display:block;margin:22px 0;border-radius:18px} @media(max-width:780px){header,section{display:block;padding:28px 0}h1{font-size:15vw}article{margin-top:25px}nav{font-size:10px}}
+</style>
+<nav>✳ FATIMA MUBASHER <a href="https://github.com/fatimamubasherr/dashboard_client_server_development">GITHUB ↗</a></nav>
+<header><div><small>FIELD NOTES &nbsp; / &nbsp; DATABASE SYSTEMS</small><h1>One week<br><em>apart.</em></h1>
+<p>At 156 weeks, the same German Shepherd appears in two rescue searches. At 157, he disappears from one. Where did he go?</p>
+<svg viewBox="0 0 480 187" role="img" aria-label="An illustrated shepherd against distant mountain ranges"><rect width="480" height="187" fill="#f3c796"/><circle cx="360" cy="59" r="42" fill="#fff3bc"/><path fill="#c66c46" d="M0 113L104 38 182 110 254 43 308 93 349 72 480 125V187H0"/><path fill="#708973" d="M0 145L110 81 229 155 338 99 404 132 480 82V187H0"/><path fill="#174741" d="M0 144Q205 194 480 115V187H0"/><path fill="#102f30" d="M140 172L169 104 168 23 206 68 234 65 260 22 257 84 277 102 319 112 307 135 258 140 248 173Z"/><path fill="#de8244" d="M182 104L211 126 244 91 263 106 256 118 307 125 300 133 257 138 229 165Z"/><path fill="#ffce83" d="M181 48L186 92 201 76M239 75L254 42 250 78"/><circle cx="258" cy="102" r="3" fill="#fff6ce"/><path stroke="#d9f581" stroke-width="9" d="M159 137L248 160"/></svg>
+<p>That’s the test I’d start with when a dashboard looks wrong. Change a single field, keep the rest of the record fixed, then follow the change back to the query.</p>
+<small>PYTHON &nbsp; / &nbsp; MONGODB &nbsp; / &nbsp; DASH</small></div>
+<article><div class=row><small>SYNTHETIC DOG RECORD</small><button id=reset>Reset ↺</button></div>
+<label for=breed>Breed as recorded</label><select id=breed></select>
+<label for=sex>Sex upon outcome</label><select id=sex><option>Intact Male</option><option>Intact Female</option><option>Neutered Male</option><option>Spayed Female</option></select>
+<label for=age>Age upon outcome</label><output id=weeks></output><input id=age type=range min=0 max=350 value=156>
+<div class=row><button id=before>156 weeks</button><button id=after>157 weeks</button><button id=water>Water example</button></div>
+<div id=checks aria-live=polite></div><p>These are the project’s database filters. A match says nothing about a dog’s readiness for rescue work.</p></article></header>
+<section><div><small>01 &nbsp; / &nbsp; QUERY INSPECTOR</small><h2>Read the boundary.</h2><p>In the mountain search, <code>$lte</code> includes the last week. The disaster search stays open through week 300. Select a query to see its exact limits.</p><div id=tabs class=row></div><p>Try “Labrador Retriever Mix.” The case-insensitive pattern accepts a breed name inside a longer string. The sex field needs an exact match.</p></div><pre id=query></pre></section>
+<section><div><small>02 &nbsp; / &nbsp; SYSTEM DESIGN</small><h2>From a click to a map pin.</h2></div><div><p>In the original dashboard, a Dash callback turns the selected rescue category into a MongoDB query. My AnimalShelter module reads the records. Pandas prepares them for the table, Plotly summarizes the ten most frequent breeds and Dash Leaflet plots the selected row.</p><p>This browser study runs the same three rule sets locally on one fictional record. No shelter data or database connection is required.</p></div></section>
+<footer>FATIMA MUBASHER &nbsp; / &nbsp; 2026 <a href="#">Back to top ↑</a></footer>
+<script>
+const rules=[{"animal_type": "Dog", "breed": {"$regex": "Labrador Retriever|Chesapeake Bay Retriever|Newfoundland", "$options": "i"}, "sex_upon_outcome": "Intact Female", "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}}, {"animal_type": "Dog", "breed": {"$regex": "German Shepherd|Alaskan Malamute|Old English Sheepdog|Siberian Husky|Rottweiler", "$options": "i"}, "sex_upon_outcome": "Intact Male", "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}}, {"animal_type": "Dog", "breed": {"$regex": "Doberman Pinscher|German Shepherd|Golden Retriever|Bloodhound|Rottweiler", "$options": "i"}, "sex_upon_outcome": "Intact Male", "age_upon_outcome_in_weeks": {"$gte": 20, "$lte": 300}}],names=['Water','Mountain','Disaster'],get=id=>document.getElementById(id),breed=get('breed'),sex=get('sex'),age=get('age');
+for(let b of new Set(['German Shepherd','Labrador Retriever Mix',...rules.flatMap(r=>r.breed.$regex.split('|')),'Beagle']))breed.add(new Option(b,b));
+function render(){
+ const w=Number(age.value);get('weeks').textContent=w+' weeks';
+ get('checks').innerHTML=rules.map((r,i)=>{
+ const bad=[],a=r.age_upon_outcome_in_weeks;
+ if(!new RegExp(r.breed.$regex,'i').test(breed.value))bad.push('breed outside filter');
+ if(r.sex_upon_outcome!==sex.value)bad.push('requires '+r.sex_upon_outcome);
+ if(w<a.$gte||w>a.$lte)bad.push('age outside '+a.$gte+'–'+a.$lte+' weeks');
+ return '<div>'+names[i]+' &nbsp; <b class="'+(bad.length?'miss':'')+'">'+(bad.length?'Excluded':'✓ Match')+'</b><span>'+(bad.join(' · ')||'All criteria met')+'</span></div>'
+ }).join('')
+}
+function tab(i){get('query').textContent=JSON.stringify(rules[i],null,2);Array.from(get('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>tab(i);get('tabs').append(b)});
+function setup(i){breed.selectedIndex=sex.selectedIndex=i;age.value=156;tab(i?0:1);render()}
+get('before').onclick=()=>{age.value=156;render()};get('after').onclick=()=>{age.value=157;render()};get('water').onclick=()=>setup(1);get('reset').onclick=()=>setup(0);age.oninput=breed.onchange=sex.onchange=render;setup(0)
+</script></html>
